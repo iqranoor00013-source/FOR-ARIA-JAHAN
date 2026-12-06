@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>For Aria ♡</title>
+<style>
+:root{--pink:#ff8fb1;--deep:#d95783;--ink:#594653;--cream:#fffafc;--lav:#eee8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 32%),linear-gradient(135deg,#fff0f5,#f4efff 55%,#fff7ed);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#f7a9c4 1px,transparent 1px);background-size:25px 25px}
+.wrap{width:min(760px,92%);margin:0 auto;padding:42px 0 60px;position:relative}
+.top{text-align:center;margin-bottom:24px}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#c47796;font-weight:800}
+h1{font-size:clamp(2.6rem,8vw,4.7rem);line-height:1.02;margin:12px 0;color:#c94f7b;letter-spacing:-.055em}
+.subtitle{font-size:1.05rem;color:#8c7180}
+.card{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #b8759b20;border-radius:28px;padding:clamp(22px,5vw,42px);backdrop-filter:blur(10px)}
+.envelope-area{text-align:center;padding:10px 0 18px}
+.envelope{border:0;background:none;cursor:pointer;display:inline-grid;place-items:center;transition:transform .2s}
+.envelope:hover{transform:translateY(-5px) rotate(-2deg)}
+.env-icon{font-size:6rem;filter:drop-shadow(0 10px 8px #d9578320);display:block}
+.tap{font-size:.9rem;color:#a27b8c;margin-top:6px}
+.letter{display:none;text-align:left;max-width:560px;margin:18px auto 0;padding:24px 26px;background:#fff8fb;border:1px solid #ffe0eb;border-radius:20px;line-height:1.8;animation:rise .5s ease}
+.letter.show{display:block}
+.letter h2{margin:0 0 10px;color:#c94f7b}
+.letter p{margin:10px 0}
+.signature{font-weight:800;color:#c94f7b;text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#f2c4d5,transparent);margin:30px 0}
+.game{text-align:center}
+.game h2{font-size:1.65rem;margin:0 0 8px;color:#b94c78}
+.game p{color:#8c7180;margin:0 auto 16px;max-width:480px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:12px;margin:15px 0}
+.pill{background:#fff0f5;border:1px solid #ffdce8;border-radius:99px;padding:8px 14px;font-weight:800;color:#b94c78;font-size:.9rem}
+.playfield{height:240px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#fff2f7,#f4efff);border:1px dashed #edb8ce;touch-action:manipulation}
+.playfield:after{content:"✿   ·   ✧   ·   ✿";position:absolute;bottom:12px;left:0;right:0;color:#e6a9c1;letter-spacing:1.2em;pointer-events:none}
+.heart{position:absolute;border:0;background:none;font-size:2rem;cursor:pointer;line-height:1;filter:drop-shadow(0 4px 4px #c94f7b22);animation:float 2.6s ease-in-out infinite alternate;z-index:2}
+.heart:focus-visible{outline:2px solid #c94f7b;border-radius:10px}
+@keyframes float{from{transform:translateY(4px) rotate(-10deg)}to{transform:translateY(-8px) rotate(10deg)}}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.action{border:0;border-radius:99px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:#d95783;color:white;box-shadow:0 7px 16px #d957832c;transition:transform .15s,filter .15s}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button.secondary{background:white;color:#b94c78;border:1px solid #f3c5d6;box-shadow:none}
+#result{min-height:30px;margin-top:13px;font-weight:700;color:#b94c78}
+.footer{text-align:center;color:#b18b9c;font-size:.82rem;margin-top:24px}
+.sparkle{position:fixed;pointer-events:none;z-index:5;animation:pop .9s ease-out forwards}
+@keyframes pop{to{transform:translateY(-55px) scale(.2);opacity:0}}
+@media(max-width:480px){.wrap{padding-top:28px}.card{border-radius:22px}.playfield{height:220px}.env-icon{font-size:5rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">a little page made with love</div>
+    <h1>For Aria <span aria-hidden="true">♡</span></h1>
+    <div class="subtitle">A tiny corner of the internet, just for you.</div>
+  </header>
+
+  <section class="card">
+    <div class="envelope-area">
+      <button class="envelope" id="openLetter" aria-label="Open the letter">
+        <span class="env-icon" id="envIcon">💌</span>
+      </button>
+      <div class="tap" id="tapHint">There's a little note for you. Tap the envelope ♡</div>
+      <article class="letter" id="letter">
+        <h2>Dear Aria,</h2>
+        <p>I'm sorry. I know that saying those words doesn't automatically make things better, and I don't expect it to.</p>
+        <p>I care about you, and I don't want to brush aside how you feel. I should have done better, and I want to listen, understand, and show you that through my actions — not just a cute webpage.</p>
+        <p>You matter to me. Take all the time you need. No pressure to reply or forgive me before you're ready.</p>
+        <p class="signature">I'm genuinely sorry. ♡</p>
+      </article>
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="game" aria-labelledby="gameTitle">
+      <div class="eyebrow">a tiny mini-game</div>
+      <h2 id="gameTitle">Catch some love ♡</h2>
+      <p>Tap the little hearts as they appear. Collect 5 to unlock a tiny surprise. No rush — this is the softest game ever.</p>
+      <div class="stats">
+        <div class="pill">Hearts: <span id="score">0</span>/5</div>
+        <div class="pill">Vibe: <span id="vibe">cozy</span></div>
+      </div>
+      <div class="playfield" id="playfield" aria-label="Tap the floating hearts to collect them">
+        <div style="position:absolute;inset:0;display:grid;place-items:center;color:#c89aaf;font-size:.9rem;pointer-events:none" id="gameHint">Press “Start collecting” ✨</div>
+      </div>
+      <div class="controls">
+        <button class="action" id="start">Start collecting</button>
+        <button class="action secondary" id="reset">Start over</button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </section>
+  <div class="footer">Made for Aria, with a little hope and a lot of care ♡</div>
+</main>
+<script>
+const openBtn=document.getElementById('openLetter');
+const letter=document.getElementById('letter');
+const envIcon=document.getElementById('envIcon');
+openBtn.addEventListener('click',()=>{
+  const opened=letter.classList.toggle('show');
+  envIcon.textContent=opened?'💗':'💌';
+  document.getElementById('tapHint').textContent=opened?'A little note, from the heart.':'There's a little note for you. Tap the envelope ♡';
+  if(opened) letter.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+const field=document.getElementById('playfield'),scoreEl=document.getElementById('score'),result=document.getElementById('result'),hint=document.getElementById('gameHint');
+let score=0,active=false,spawnTimer=null;
+const hearts=['💗','💖','💕','💘','💓','🩷'];
+function spawn(){
+  if(!active||score>=5)return;
+  const h=document.createElement('button');h.className='heart';h.type='button';
+  h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  h.setAttribute('aria-label','Collect heart');
+  const maxX=Math.max(8,field.clientWidth-48),maxY=Math.max(8,field.clientHeight-58);
+  h.style.left=(8+Math.random()*(maxX-8))+'px';
+  h.style.top=(8+Math.random()*(maxY-8))+'px';
+  h.style.animationDelay=(Math.random()*.5)+'s';
+  h.addEventListener('click',()=>{
+    if(!active)return;
+    score++;scoreEl.textContent=score;
+    const rect=h.getBoundingClientRect();
+    const spark=document.createElement('span');spark.className='sparkle';spark.textContent='✨';
+    spark.style.left=rect.left+'px';spark.style.top=rect.top+'px';document.body.appendChild(spark);setTimeout(()=>spark.remove(),900);
+    h.remove();
+    if(score>=5){finish();return;}
+    result.textContent=['A little more love!','You got one! ♡','Look at you go!'][Math.floor(Math.random()*3)];
+    setTimeout(spawn,180);
+  });
+  field.appendChild(h);
+  setTimeout(()=>{if(h.isConnected){h.remove();if(active&&score<5)setTimeout(spawn,150)}},2600);
+}
+function finish(){
+  active=false;clearTimeout(spawnTimer);
+  field.querySelectorAll('.heart').forEach(h=>h.remove());
+  hint.style.display='grid';hint.textContent='You collected all the love! 💞';
+  document.getElementById('vibe').textContent='extra lovely';
+  result.textContent='Surprise unlocked: Aria, you deserve kindness, patience, and all the good things. ♡';
+  burst();
+}
+function burst(){
+  for(let i=0;i<18;i++)setTimeout(()=>{
+    const s=document.createElement('span');s.className='sparkle';s.textContent=['💗','✨','🌸'][i%3];
+    s.style.left=(10+Math.random()*80)+'vw';s.style.top=(45+Math.random()*35)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+  },i*45);
+}
+function start(){
+  clearTimeout(spawnTimer);field.querySelectorAll('.heart').forEach(h=>h.remove());
+  score=0;scoreEl.textContent='0';active=true;
+  document.getElementById('vibe').textContent='cozy';
+  result.textContent='Tap the hearts before they float away!';
+  hint.style.display='none';spawn();
+}
+document.getElementById('start').addEventListener('click',start);
+document.getElementById('reset').addEventListener('click',()=>{
+  active=false;clearTimeout(spawnTimer);field.querySelectorAll('.heart').forEach(h=>h.remove());
+  score=0;scoreEl.textContent='0';document.getElementById('vibe').textContent='cozy';
+  hint.style.display='grid';hint.textContent='Press “Start collecting” ✨';result.textContent='';
+});
+</script>
+</body>
+</html>
